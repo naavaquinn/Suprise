@@ -1,871 +1,583 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4a2f7a">
 <title>Our Little Forever | A Story for You</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@500;600&display=swap">
 
+<style>
 :root {
-  --blue: #a9c9ed;
-  --deep: #293d68;
-  --pink: #f3b9ce;
-  --rose: #b96c91;
-  --cream: #fffaf5;
-  --gold: #d7b878;
-  --sunflower: #f3c94f;
+  --ink: #3a2338;
+  --plum: #4a2f6b;
+  --rose: #a8316b;
+  --gold: #e2b85c;
+  --gold-light: #f7de9a;
+  --cream: #fff8ee;
+  --text: #3a2a4a;
 }
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
-  color: var(--deep);
-  font-family: 'DM Sans', sans-serif;
-  background: linear-gradient(145deg,#9fc4e9 0%,#d7d9f0 48%,#f6c6d6 100%);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background: linear-gradient(175deg, #2f2468 0%, #5a3a94 30%, #c8679e 68%, #ffb98a 100%);
 }
 
 .scene {
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 38px 16px;
+  padding: 34px 14px;
   isolation: isolate;
 }
 
+/* ---------- Painted night sky ---------- */
 .sky-stars {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  position: absolute; inset: 0; z-index: -1;
   background-image:
-    radial-gradient(circle,#fff 1px,transparent 1.8px),
-    radial-gradient(circle,#fff9 1px,transparent 2px);
-  background-size: 45px 45px, 83px 83px;
-  animation: starDrift 18s linear infinite;
+    radial-gradient(circle, #fff 1px, transparent 1.8px),
+    radial-gradient(circle, #fff9 1px, transparent 2px),
+    radial-gradient(circle, #ffe9a8cc 1.5px, transparent 2.4px);
+  background-size: 47px 47px, 83px 83px, 131px 131px;
+  animation: starDrift 40s linear infinite;
 }
-@keyframes starDrift {
-  to { background-position: 0 90px, 80px 0; }
-}
+@keyframes starDrift { to { background-position: 0 94px, 83px 0, -131px 131px; } }
 
 .moon {
-  position: absolute;
-  top: 8%;
-  right: 12%;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #fff5d9;
-  box-shadow: 0 0 35px #fff9,0 0 90px #fff6;
+  position: absolute; top: 7%; right: 10%;
+  width: 78px; height: 78px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe8, #ffe9a8 70%);
+  box-shadow: 0 0 30px #fff8d0, 0 0 90px #ffe9a8aa, 0 0 160px #ffe9a855;
 }
-
 .cloud {
-  position: absolute;
-  width: 150px;
-  height: 38px;
-  border-radius: 50px;
-  background: #ffffffa6;
-  animation: drift 27s linear infinite;
+  position: absolute; width: 160px; height: 40px; border-radius: 50px;
+  background: linear-gradient(#ffe6f0cc, #f7b5d2cc);
+  animation: drift 60s linear infinite;
 }
-.cloud:before,.cloud:after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: inherit;
-}
-.cloud:before { width: 65px;height:65px;left:25px;top:-30px; }
-.cloud:after { width: 75px;height:75px;right:20px;top:-40px; }
-.cloud.one { top: 20%;left:-180px; }
-.cloud.two { top: 70%;left:-250px;animation-delay:-13s;transform:scale(.7); }
-@keyframes drift {
-  from { translate: 0 0; }
-  to { translate: calc(100vw + 400px) 0; }
-}
+.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.cloud::before { width: 70px; height: 70px; left: 25px; top: -32px; }
+.cloud::after { width: 80px; height: 80px; right: 20px; top: -42px; }
+.cloud.one { top: 22%; left: -200px; }
+.cloud.two { top: 68%; left: -260px; animation-delay: -30s; transform: scale(.7); }
+@keyframes drift { from { translate: 0 0; } to { translate: calc(100vw + 450px) 0; } }
 
 .castle {
-  position: absolute;
-  bottom: -3px;
-  left: 0;
-  width: 100%;
-  height: 150px;
-  opacity: .3;
-  background: #536d9c;
+  position: absolute; bottom: -3px; left: 0; width: 100%; height: 160px;
+  opacity: .5; background: linear-gradient(#4b3585, #2b1f5c);
   clip-path: polygon(0 100%,0 60%,8% 60%,8% 35%,13% 35%,13% 65%,21% 65%,21% 30%,25% 30%,25% 55%,33% 55%,33% 70%,43% 70%,43% 40%,48% 40%,48% 60%,58% 60%,58% 30%,63% 30%,63% 60%,72% 60%,72% 38%,78% 38%,78% 65%,89% 65%,89% 45%,94% 45%,94% 70%,100% 70%,100% 100%);
 }
 
+/* ---------- The storybook card ---------- */
 .story {
-  position: relative;
-  z-index: 3;
-  width: min(690px,100%);
-  padding: 38px 25px;
+  position: relative; z-index: 3;
+  width: min(690px, 100%);
+  padding: 62px 26px 38px;
   text-align: center;
-  background: rgba(255,250,247,.92);
-  border: 1px solid rgba(255,255,255,.9);
+  background:
+    radial-gradient(ellipse at 50% 0%, #fffdf6 0%, transparent 60%),
+    linear-gradient(#fff8ee, #fdeede);
+  border: 4px solid var(--gold);
   border-radius: 190px 190px 28px 28px;
-  box-shadow: 0 20px 70px #43577c35;
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 0 0 8px #7a4aa0,
+    0 0 0 10px var(--gold-light),
+    0 24px 70px #1a0f4066;
+  -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
   animation: appear 1s ease both;
 }
-
+.story::before {
+  content: ""; position: absolute; inset: 9px; pointer-events: none;
+  border: 1.5px solid #e9cf8f; border-radius: 182px 182px 20px 20px;
+}
 @keyframes appear {
-  from { opacity:0; transform:translateY(25px) scale(.97); }
-  to { opacity:1; transform:translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(25px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .kicker {
   color: var(--rose);
-  text-transform: uppercase;
-  letter-spacing: 3.5px;
-  font-size: 10px;
-  font-weight: 600;
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase; letter-spacing: 3px;
+  font-size: 12px; font-weight: 700;
 }
+.kicker::before { content: "✦ "; color: var(--gold); }
+.kicker::after { content: " ✦"; color: var(--gold); }
 
-h1,h2 {
-  font-family: 'Cormorant Garamond',serif;
-  font-weight: 600;
-}
+h1, h2 { margin: 0; outline: none; }
 h1 {
-  font-size: clamp(43px,8vw,68px);
-  line-height: .98;
-  margin: 20px 0 12px;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: clamp(34px, 7.5vw, 58px);
+  line-height: 1.08; margin: 18px 0 12px;
+  background: linear-gradient(180deg, #ffe9a0 0%, #e9a93a 55%, #b9741f 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 2px 0 #3a2338) drop-shadow(0 4px 6px #3a233855);
 }
 h2 {
-  font-size: clamp(34px,6vw,49px);
-  line-height: 1.05;
-  margin: 14px 0;
+  font-family: 'Cinzel', serif; font-weight: 700;
+  font-size: clamp(26px, 5.4vw, 40px);
+  line-height: 1.12; color: var(--plum); margin: 14px 0;
 }
-p { line-height:1.8;font-size:15px; }
+p { line-height: 1.55; font-size: 20px; font-weight: 500; margin: 14px 0; }
 
+/* ---------- Illustrations (painted frames) ---------- */
 .illustration {
-  width: min(390px,95%);
-  margin: 12px auto;
-  display: block;
-  overflow: visible;
+  display: block; width: min(430px, 100%); height: auto;
+  margin: 14px auto; overflow: hidden;
+  border: 4px solid var(--gold); border-radius: 22px;
+  box-shadow: 0 0 0 2px var(--ink), 0 10px 22px #3a233844;
+  background: #fff;
 }
-.character {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: breathe 3s ease-in-out infinite;
-}
-.robot { animation-delay: .6s; }
-@keyframes breathe {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-5px); }
-}
+.girl, .robot, .hair, .blink, .sparkle, .bulb { transform-box: fill-box; }
+.girl { transform-origin: center bottom; animation: girlMove 2.8s ease-in-out infinite; }
+.robot { transform-origin: center bottom; animation: robotMove 3s ease-in-out infinite .6s; }
+.hair { transform-origin: top center; animation: hairMove 2.5s ease-in-out infinite; }
+.blink { transform-origin: center; animation: blink 4.5s infinite; }
+.robot .blink { animation-delay: -1.7s; }
+.sparkle { transform-origin: center; animation: twinkle 1.8s ease-in-out infinite alternate; }
+.bulb { transform-origin: center; animation: twinkle 1.4s ease-in-out infinite alternate; }
 
-.girl {
-  transform-box:fill-box;
-  transform-origin:center bottom;
-  animation: girlMove 2.8s ease-in-out infinite;
-}
-.hair {
-  transform-box:fill-box;
-  transform-origin:top center;
-  animation: hairMove 2.5s ease-in-out infinite;
-}
-.robot {
-  transform-box:fill-box;
-  transform-origin:center bottom;
-  animation: robotMove 3s ease-in-out infinite;
-}
-.arm {
-  transform-box:fill-box;
-  transform-origin:top center;
-  animation: armMove 2s ease-in-out infinite alternate;
-}
-.blink { animation: blink 4s infinite; }
-.float { animation: float 3s ease-in-out infinite; }
-.sparkle { animation: twinkle 1.8s ease-in-out infinite alternate; }
+@keyframes girlMove { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-2deg) translateY(-4px); } }
+@keyframes robotMove { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes hairMove { 0%,100% { transform: rotate(0); } 50% { transform: rotate(3deg); } }
+@keyframes blink { 0%,45%,48%,100% { transform: scaleY(1); } 46%,47% { transform: scaleY(.08); } }
+@keyframes twinkle { from { opacity: .4; transform: scale(.7); } to { opacity: 1; transform: scale(1.2); } }
+.heart-big { transform-box: fill-box; transform-origin: center; animation: heartBeat 1.3s ease-in-out infinite; }
+.ecg { stroke-dasharray: 520; stroke-dashoffset: 520; animation: ecg 3s linear infinite; }
+@keyframes ecg { 0% { stroke-dashoffset: 520; } 70%,100% { stroke-dashoffset: 0; } }
 
-@keyframes girlMove {
-  0%,100% { transform:rotate(0); }
-  50% { transform:rotate(-2deg) translateY(-4px); }
-}
-@keyframes robotMove {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-3px); }
-}
-@keyframes hairMove {
-  0%,100% { transform:rotate(0); }
-  50% { transform:rotate(3deg); }
-}
-@keyframes armMove {
-  from { transform:rotate(-5deg); }
-  to { transform:rotate(8deg); }
-}
-@keyframes blink {
-  0%,45%,48%,100% { transform:scaleY(1); }
-  46%,47% { transform:scaleY(.08); }
-}
-@keyframes twinkle {
-  from { opacity:.35;transform:scale(.7); }
-  to { opacity:1;transform:scale(1.2); }
-}
-@keyframes float {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-9px); }
-}
-
+/* ---------- Dialogue bubbles ---------- */
 .dialogue {
-  background: white;
-  border-radius: 18px;
-  padding: 13px 17px;
-  margin: 10px auto;
-  max-width: 470px;
-  box-shadow: 0 6px 20px #65789a17;
-  font-family: 'Cormorant Garamond',serif;
-  font-size: 20px;
+  background: #fff;
+  border: 2px solid #ecd392; border-radius: 20px;
+  padding: 10px 18px; margin: 10px auto; max-width: 480px;
+  box-shadow: 0 5px 0 #ecd39266, 0 8px 18px #65789a22;
+  font-size: 21px; font-weight: 600; line-height: 1.35;
 }
-.dialogue strong { color:var(--rose); }
+.dialogue strong { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: .5px; }
+.dialogue .q { color: var(--rose); }
+.dialogue .r { color: #2f5ea3; }
 
+/* ---------- Buttons ---------- */
 button {
-  border:0;
-  border-radius:50px;
-  padding:14px 27px;
-  margin: 16px 5px 0;
-  background:var(--deep);
-  color:white;
-  font-family:inherit;
-  font-size:13px;
-  letter-spacing:.5px;
-  cursor:pointer;
-  transition:.25s;
-  box-shadow:0 6px 18px #293d6830;
+  border: 2px solid var(--ink); border-radius: 50px;
+  padding: 13px 28px; margin: 18px 5px 0;
+  background: linear-gradient(#ffe08a, #e8a93a);
+  color: var(--ink);
+  font-family: 'Cinzel', serif; font-weight: 700; font-size: 14px; letter-spacing: .5px;
+  cursor: pointer; transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 0 var(--ink);
 }
-button:hover {
-  transform:translateY(-3px);
-  background:#526a9b;
-}
-.secondary { background:#e9a9c2;color:#593b59; }
-.hidden { display:none !important; }
-.scene-card { animation:appear .8s ease both; }
-.small-note {
-  color:#7e7b91;
-  font-size:11px;
-  letter-spacing:2px;
-}
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+button:focus-visible { outline: 3px solid #7a4aa0; outline-offset: 3px; }
+.secondary { background: linear-gradient(#ffc6dc, #ee8db6); }
 
-/* FINAL SUNFLOWER GARDEN */
+.hidden { display: none !important; }
+.scene-card { animation: appear .8s ease both; }
+.small-note { color: #5d5578; font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 2px; font-weight: 600; }
 
+/* ---------- Big reveal ---------- */
 #reveal {
-  position:relative;
-  overflow:hidden;
-  border-radius:170px 170px 25px 25px;
-  background:linear-gradient(180deg,#fffaf5 0%,#fff5ed 65%,#fce5d8 100%);
+  position: relative; overflow: hidden;
+  border-radius: 170px 170px 25px 25px;
+  background: linear-gradient(180deg, #fffaf0 0%, #fff3e2 65%, #fde0c8 100%);
 }
-
 .sunflower-garden {
-  position:relative;
-  height:240px;
-  margin:15px -15px 10px;
-  overflow:hidden;
-  border-radius:45% 45% 15px 15px;
-  background:linear-gradient(180deg,#b7d4ee 0%,#e9cde0 55%,#d7e8d0 100%);
+  position: relative; height: 245px; margin: 15px -10px 10px; overflow: hidden;
+  border: 4px solid var(--gold); border-radius: 45% 45% 16px 16px;
+  box-shadow: 0 0 0 2px var(--ink);
+  background: linear-gradient(180deg, #7fb8ee 0%, #f6c9d8 50%, #ffe7a8 100%);
 }
-
 .garden-sun {
-  position:absolute;
-  width:55px;
-  height:55px;
-  top:20px;
-  right:17%;
-  border-radius:50%;
-  background:#fff3b6;
-  box-shadow:0 0 35px #fff8,0 0 70px #ffe8a6;
-  animation:sunGlow 3s ease-in-out infinite alternate;
+  position: absolute; width: 58px; height: 58px; top: 20px; right: 17%; border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0, #ffe27a);
+  box-shadow: 0 0 35px #fff8, 0 0 70px #ffe8a6;
+  animation: sunGlow 3s ease-in-out infinite alternate;
 }
-@keyframes sunGlow {
-  to { box-shadow:0 0 55px #fff,0 0 100px #ffe8a6; }
-}
-
+@keyframes sunGlow { to { box-shadow: 0 0 55px #fff, 0 0 110px #ffe8a6; } }
 .garden-hill {
-  position:absolute;
-  bottom:-65px;
-  left:-10%;
-  width:120%;
-  height:150px;
-  border-radius:50% 50% 0 0;
-  background:linear-gradient(#a7c69a,#779d79);
+  position: absolute; bottom: -65px; left: -10%; width: 120%; height: 150px;
+  border-radius: 50% 50% 0 0; background: linear-gradient(#8fc27a, #4f8a5a);
 }
-.garden-hill.back {
-  bottom:-90px;
-  left:-25%;
-  background:#c0d5a5;
-}
+.garden-hill.back { bottom: -90px; left: -25%; background: linear-gradient(#b7d98f, #8fbf7a); }
 
 .sunflower {
-  position:absolute;
-  bottom:30px;
-  width:85px;
-  height:170px;
-  transform-origin:bottom center;
-  animation:sway 3s ease-in-out infinite alternate;
+  position: absolute; bottom: 24px; width: 85px; height: 170px;
+  left: var(--x); transform: scale(var(--s)); transform-origin: bottom center;
+  animation: sway 3.2s ease-in-out infinite alternate; animation-delay: var(--d);
 }
-.sunflower:nth-child(2) { left:5%;transform:scale(.72);animation-delay:-1s; }
-.sunflower:nth-child(3) { left:24%;transform:scale(.92);animation-delay:-.5s; }
-.sunflower:nth-child(4) { right:22%;transform:scale(.9);animation-delay:-1.4s; }
-.sunflower:nth-child(5) { right:3%;transform:scale(.7);animation-delay:-.8s; }
-@keyframes sway {
-  from { rotate:-4deg; }
-  to { rotate:5deg; }
-}
-
-.flower-head {
-  position:absolute;
-  top:0;
-  left:12px;
-  width:62px;
-  height:62px;
-}
-.petal {
-  position:absolute;
-  width:19px;
-  height:33px;
-  left:22px;
-  top:0;
-  border-radius:50%;
-  background:var(--sunflower);
-  transform-origin:9px 31px;
-  border:1px solid #e6ae36;
-}
-.petal:nth-child(1) { transform:rotate(0deg); }
-.petal:nth-child(2) { transform:rotate(45deg); }
-.petal:nth-child(3) { transform:rotate(90deg); }
-.petal:nth-child(4) { transform:rotate(135deg); }
-.petal:nth-child(5) { transform:rotate(180deg); }
-.petal:nth-child(6) { transform:rotate(225deg); }
-.petal:nth-child(7) { transform:rotate(270deg); }
-.petal:nth-child(8) { transform:rotate(315deg); }
-.flower-centre {
-  position:absolute;
-  left:18px;
-  top:18px;
-  width:27px;
-  height:27px;
-  border-radius:50%;
-  background:#70452d;
-  border:3px solid #a56c38;
-}
-.flower-stem {
-  position:absolute;
-  top:55px;
-  left:41px;
-  width:6px;
-  height:120px;
-  background:#54845c;
-  border-radius:10px;
-}
-.flower-leaf {
-  position:absolute;
-  width:32px;
-  height:16px;
-  background:#6b9b66;
-  border-radius:100% 0 100% 0;
-  top:100px;
-  left:39px;
-  transform:rotate(-20deg);
-}
-.flower-leaf.right {
-  left:8px;
-  top:125px;
-  transform:scaleX(-1) rotate(-20deg);
-}
+.sunflower svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes sway { from { rotate: -4deg; } to { rotate: 5deg; } }
 
 .butterfly {
-  position:absolute;
-  z-index:4;
-  width:35px;
-  height:30px;
-  animation:butterflyFlight 7s ease-in-out infinite;
+  position: absolute; z-index: 4; width: 36px; height: 30px;
+  animation: butterflyFlight 7s ease-in-out infinite;
 }
-.butterfly:before,.butterfly:after {
-  content:"";
-  position:absolute;
-  width:18px;
-  height:23px;
-  background:#f4b2cc;
-  border-radius:80% 20% 80% 20%;
-  top:0;
+.butterfly::before, .butterfly::after {
+  content: ""; position: absolute; width: 18px; height: 24px; top: 0;
+  background: #f58bb8; border: 1.5px solid var(--ink); border-radius: 80% 20% 80% 20%;
+  animation: flap .5s ease-in-out infinite alternate;
 }
-.butterfly:before { left:0;transform:rotate(-20deg); }
-.butterfly:after { right:0;transform:scaleX(-1) rotate(-20deg);background:#a9c9ed; }
-.butterfly b {
-  position:absolute;
-  z-index:2;
-  left:16px;
-  top:4px;
-  width:3px;
-  height:24px;
-  background:#54466e;
-  border-radius:5px;
-}
-.butterfly.one { left:18%;top:35%; }
-.butterfly.two { right:18%;top:25%;animation-delay:-3s; }
+.butterfly::before { left: 0; transform-origin: right center; }
+.butterfly::after { right: 0; background: #8ec1f2; transform: scaleX(-1); transform-origin: right center; }
+.butterfly b { position: absolute; z-index: 2; left: 16px; top: 4px; width: 3px; height: 24px; background: var(--ink); border-radius: 5px; }
+.butterfly.one { left: 18%; top: 35%; }
+.butterfly.two { right: 18%; top: 25%; animation-delay: -3s; }
+@keyframes flap { from { scale: 1 1; } to { scale: .55 1; } }
 @keyframes butterflyFlight {
-  0%,100% { transform:translate(0,0) rotate(0); }
-  30% { transform:translate(25px,-20px) rotate(15deg); }
-  65% { transform:translate(-15px,12px) rotate(-12deg); }
+  0%,100% { transform: translate(0,0) rotate(0); }
+  30% { transform: translate(25px,-20px) rotate(15deg); }
+  65% { transform: translate(-15px,12px) rotate(-12deg); }
 }
 
 .stork {
-  position:absolute;
-  width:100px;
-  top:6px;
-  left:-120px;
-  z-index:5;
-  animation:storkJourney 12s ease-in-out infinite;
+  position: absolute; width: 100px; top: 8px; left: 0; z-index: 5;
+  animation: storkJourney 14s ease-in-out infinite;
 }
 @keyframes storkJourney {
-  0%,10% { left:-120px;top:10px; }
-  48% { left:calc(100% - 110px);top:35px; }
-  65% { left:55%;top:12px; }
-  100% { left:110%;top:10px; }
+  0%,6% { transform: translate(-130%, 0); }
+  48% { transform: translate(250%, 26px); }
+  68% { transform: translate(250%, 16px); }
+  100% { transform: translate(650%, -6px); }
 }
 
 .reveal-title {
-  color:#a44d78;
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(39px,8vw,68px);
-  line-height:1.02;
-  margin:18px 0;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: clamp(30px, 7vw, 54px); line-height: 1.1; margin: 16px 0;
+  background: linear-gradient(100deg, #b9741f 0%, #ffe9a0 40%, #e9a93a 60%, #b9741f 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 2px 0 #3a2338);
+  animation: shimmer 4s linear infinite;
 }
-.reveal-subtitle {
-  color:var(--deep);
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(25px,5vw,37px);
-  margin:8px 0;
-}
+@keyframes shimmer { to { background-position: -200% 0; } }
+.reveal-subtitle { color: var(--plum); font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(20px, 4.4vw, 30px); margin: 8px 0; }
+
 .golden-message {
-  display:inline-block;
-  background:linear-gradient(135deg,#fff2c4,#f7d98b,#fff0bd);
-  border:1px solid #e6c46c;
-  padding:12px 20px;
-  border-radius:50px;
-  color:#73552e;
-  font-size:12px;
-  letter-spacing:1px;
-  margin:8px 0;
+  display: inline-block; margin: 8px 0; padding: 11px 20px;
+  background: linear-gradient(135deg, #fff2c4, #f7d98b, #fff0bd);
+  border: 2px solid var(--ink); border-radius: 50px;
+  color: #5b3d14; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 1px;
+  box-shadow: 0 3px 0 var(--ink);
 }
-.baby-shoes {
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  margin:12px auto;
-}
+.baby-shoes { display: flex; justify-content: center; gap: 22px; margin: 14px auto; }
 .shoe {
-  width:54px;
-  height:38px;
-  border-radius:50% 50% 35% 35%;
-  position:relative;
-  animation:shoeFloat 2s ease-in-out infinite alternate;
+  width: 54px; height: 38px; position: relative; border-radius: 50% 50% 35% 35%;
+  border: 2px solid var(--ink);
+  animation: shoeFloat 2s ease-in-out infinite alternate;
 }
-.shoe.blue { background:#a9c9ed; }
-.shoe.pink { background:#efb2cb;animation-delay:.7s; }
-.shoe:before {
-  content:"";
-  position:absolute;
-  left:12px;
-  top:-9px;
-  width:28px;
-  height:20px;
-  border-radius:50% 50% 10% 10%;
-  background:inherit;
+.shoe.blue { background: #a9d0f5; }
+.shoe.pink { background: #f7b4cf; animation-delay: .7s; }
+.shoe::before {
+  content: ""; position: absolute; left: 10px; top: -11px; width: 28px; height: 20px;
+  border: 2px solid var(--ink); border-bottom: 0; border-radius: 50% 50% 10% 10%; background: inherit;
 }
-.shoe:after {
-  content:"";
-  position:absolute;
-  bottom:8px;
-  left:12px;
-  width:30px;
-  border-top:2px dashed #fff;
-}
-@keyframes shoeFloat {
-  to { transform:translateY(-9px) rotate(-4deg); }
-}
+.shoe::after { content: ""; position: absolute; bottom: 8px; left: 12px; width: 30px; border-top: 2px dashed #fff; }
+@keyframes shoeFloat { to { transform: translateY(-9px) rotate(-4deg); } }
 
-.heart-pulse {
-  color:#d985a9;
-  font-size:36px;
-  animation:heartBeat 1.3s ease-in-out infinite;
-}
+.heart-pulse { color: #d9588f; font-size: 38px; animation: heartBeat 1.3s ease-in-out infinite; }
 @keyframes heartBeat {
-  0%,100% { transform:scale(1); }
-  20% { transform:scale(1.18); }
-  40% { transform:scale(1); }
-  60% { transform:scale(1.12); }
+  0%,100% { transform: scale(1); } 20% { transform: scale(1.18); }
+  40% { transform: scale(1); } 60% { transform: scale(1.12); }
 }
 
-.petals {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:10;
-  overflow:hidden;
-}
+.petals { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
 .falling-petal {
-  position:absolute;
-  top:-25px;
-  width:12px;
-  height:17px;
-  border-radius:100% 0 100% 0;
-  animation:petalFall linear forwards;
+  position: absolute; top: -25px; width: 12px; height: 17px; border-radius: 100% 0 100% 0;
+  animation: petalFall linear forwards;
 }
-@keyframes petalFall {
-  to { transform:translateY(110vh) rotate(700deg);opacity:0; }
-}
+@keyframes petalFall { to { transform: translateY(110vh) rotate(700deg); opacity: 0; } }
 
-@media(max-width:480px) {
-  .story { padding:30px 19px;border-radius:130px 130px 22px 22px; }
-  p { font-size:14px; }
-  .sunflower-garden { height:205px; }
+@media (max-width: 480px) {
+  .story { padding: 50px 17px 32px; border-radius: 130px 130px 22px 22px; }
+  .story::before { border-radius: 122px 122px 16px 16px; }
+  p { font-size: 19px; }
+  .dialogue { font-size: 20px; }
+  .sunflower-garden { height: 210px; }
 }
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    scroll-behavior:auto !important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
 </head>
-
 <body>
+
+<!-- Shared paint colours for all the drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9b5d0"/><stop offset="1" stop-color="#d9609a"/></linearGradient>
+    <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ab84"/><stop offset="1" stop-color="#c98d6a"/></linearGradient>
+    <linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4540"/><stop offset="1" stop-color="#3b2422"/></linearGradient>
+    <linearGradient id="robotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f0fc"/><stop offset="1" stop-color="#86aedd"/></linearGradient>
+    <linearGradient id="capeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d58b8"/><stop offset="1" stop-color="#34266f"/></linearGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="1" stop-color="#d89a2c"/></linearGradient>
+    <linearGradient id="petalG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f3b02a"/></linearGradient>
+    <linearGradient id="stemG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f9159"/><stop offset="1" stop-color="#2f6b3f"/></linearGradient>
+    <linearGradient id="heartG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fc4"/><stop offset="1" stop-color="#d9457f"/></linearGradient>
+    <linearGradient id="duskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7fd0"/><stop offset=".6" stop-color="#f3a8c4"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient>
+    <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1b5a"/><stop offset="1" stop-color="#6b3f96"/></linearGradient>
+    <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc27a"/><stop offset="1" stop-color="#4f8a5a"/></linearGradient>
+    <linearGradient id="curtainG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f1f4f"/><stop offset=".5" stop-color="#c93a72"/><stop offset="1" stop-color="#8f1f4f"/></linearGradient>
+  </defs>
+</svg>
+
 <div class="scene">
-  <div class="sky-stars"></div>
-  <div class="moon"></div>
-  <div class="cloud one"></div>
-  <div class="cloud two"></div>
-  <div class="castle"></div>
+  <div class="sky-stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="cloud one" aria-hidden="true"></div>
+  <div class="cloud two" aria-hidden="true"></div>
+  <div class="castle" aria-hidden="true"></div>
 
   <main class="story">
 
     <!-- OPENING -->
     <section id="opening" class="scene-card">
       <div class="kicker">A little story about us</div>
-      <h1>Once Upon<br>Our Little Story</h1>
+      <h1 tabindex="-1">Once Upon<br>Our Little Story</h1>
       <p>Il était une fois… two people who were definitely not alike.</p>
 
-      <svg class="illustration" viewBox="0 0 390 260">
-        <path d="M25 240 Q195 180 365 240" fill="none" stroke="#d7b878" stroke-width="2"/>
-        <path d="M55 240 L55 115 L100 60 L145 115 L145 240"
-              fill="#f3b9ce" stroke="#b96c91" stroke-width="3"/>
-        <path d="M245 240 L245 115 L290 60 L335 115 L335 240"
-              fill="#a9c9ed" stroke="#526a9b" stroke-width="3"/>
-        <path d="M155 240 L155 145 Q195 95 235 145 L235 240"
-              fill="#fff5ec" stroke="#d7b878" stroke-width="3"/>
-        <g class="girl">
-          <path d="M75 240 Q85 165 120 148 Q155 165 168 240Z"
-                fill="#efb2cb" stroke="#b96c91" stroke-width="3"/>
-          <circle cx="120" cy="112" r="31" fill="#c98d6a"/>
-          <g class="hair">
-            <path d="M89 110 Q78 48 124 59 Q163 64 151 115
-                     Q129 83 89 110Z" fill="#543a36"/>
-            <path d="M91 110 Q76 155 100 171" fill="none" stroke="#543a36" stroke-width="13"/>
-            <path d="M148 110 Q168 154 143 171" fill="none" stroke="#543a36" stroke-width="13"/>
-          </g>
-          <circle cx="110" cy="113" r="3" fill="#302b36"/>
-          <circle cx="131" cy="113" r="3" fill="#302b36"/>
-          <path d="M109 127 Q120 138 132 127" fill="none" stroke="#874c59" stroke-width="2"/>
-          <path d="M101 80 L110 61 L120 79 L132 59 L141 81"
-                fill="#d7b878" stroke="#b48b4b" stroke-width="2"/>
+      <svg class="illustration" viewBox="0 0 400 270" role="img" aria-label="Quinn the princess and Rémi the robot prince in front of a castle at dusk">
+        <rect width="400" height="270" fill="url(#duskG)"/>
+        <circle cx="200" cy="150" r="90" fill="#fff6c8" opacity=".35"/>
+        <g aria-hidden="true">
+          <g class="sparkle" fill="#fff6c8"><path d="M60 40 L64 52 L76 56 L64 60 L60 72 L56 60 L44 56 L56 52Z"/><path d="M340 50 L343 59 L352 62 L343 65 L340 74 L337 65 L328 62 L337 59Z"/></g>
         </g>
-        <g class="robot">
-          <path d="M225 240 L235 154 L288 154 L300 240Z"
-                fill="#8faed4" stroke="#526a9b" stroke-width="3"/>
-          <rect x="228" y="88" width="62" height="65" rx="16"
-                fill="#a9c9ed" stroke="#526a9b" stroke-width="4"/>
-          <rect x="238" y="102" width="42" height="33" rx="9" fill="#293d68"/>
-          <g class="blink">
-            <circle cx="250" cy="115" r="4" fill="white"/>
-            <circle cx="269" cy="115" r="4" fill="white"/>
-          </g>
-          <path d="M251 126 L269 126" stroke="#f3b9ce" stroke-width="3"/>
-          <path d="M259 88 L259 72" stroke="#526a9b" stroke-width="4"/>
-          <circle cx="259" cy="68" r="6" fill="#e9a9c2"/>
-          <path d="M230 160 L209 189 M287 160 L308 189"
-                stroke="#526a9b" stroke-width="10" stroke-linecap="round"/>
+        <!-- castle -->
+        <g stroke="#3a2338" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="166" y="120" width="24" height="110" fill="#f3dff0"/>
+          <rect x="210" y="120" width="24" height="110" fill="#f3dff0"/>
+          <rect x="186" y="92" width="28" height="140" fill="#fbeaf6"/>
+          <path d="M160 122 L178 82 L196 122Z" fill="#7a62c4"/>
+          <path d="M204 122 L222 82 L240 122Z" fill="#7a62c4"/>
+          <path d="M182 94 L200 44 L218 94Z" fill="#9b6fd0"/>
+          <path d="M200 44 L200 28 L214 33 L200 38" fill="#f58bb8"/>
+          <path d="M192 232 L192 196 Q200 180 208 196 L208 232Z" fill="url(#goldG)"/>
         </g>
+        <path d="M0 232 Q100 205 200 225 Q300 245 400 215 L400 270 L0 270Z" fill="url(#hillG)" stroke="#3a2338" stroke-width="2.5"/>
+        <g transform="translate(36 52) scale(.86)"><g class="girl" data-char="quinn"></g></g>
+        <g transform="translate(236 62) scale(.8)"><g class="robot" data-char="remi"></g></g>
       </svg>
 
       <p>And somehow, contre toute logique… they became each other's favourite person.</p>
-      <button onclick="show('scene1')">Open our storybook</button>
+      <button data-next="scene1">Open our storybook</button>
     </section>
 
     <!-- CHAPTER 1 -->
     <section id="scene1" class="scene-card hidden">
       <div class="kicker">Chapter I</div>
-      <h2>The dramatic princess</h2>
+      <h2 tabindex="-1">The dramatic princess</h2>
       <p>She loved deeply, laughed loudly, and every little inconvenience was a national emergency.</p>
 
-      <svg class="illustration" viewBox="0 0 390 220">
-        <g class="girl">
-          <path d="M65 210 Q80 130 120 130 Q165 130 175 210Z"
-                fill="#efb2cb" stroke="#b96c91" stroke-width="3"/>
-          <circle cx="120" cy="95" r="33" fill="#c98d6a"/>
-          <g class="hair">
-            <path d="M87 95 Q78 39 124 51 Q160 56 153 103
-                     Q130 71 87 95Z" fill="#543a36"/>
-            <path d="M89 91 Q68 138 99 161" fill="none" stroke="#543a36" stroke-width="12"/>
-            <path d="M150 91 Q171 138 144 161" fill="none" stroke="#543a36" stroke-width="12"/>
-          </g>
-          <circle cx="109" cy="96" r="4" fill="#302b36"/>
-          <circle cx="131" cy="96" r="4" fill="#302b36"/>
-          <path d="M106 113 Q120 130 135 113" stroke="#874c59" stroke-width="3" fill="none"/>
-          <circle cx="97" cy="108" r="7" fill="#e99cb3"/>
-          <circle cx="143" cy="108" r="7" fill="#e99cb3"/>
-          <path d="M100 58 L110 39 L120 58 L131 38 L142 60"
-                fill="#d7b878" stroke="#b48b4b" stroke-width="2"/>
-          <path d="M93 142 L64 119 M148 142 L180 115"
-                stroke="#c98d6a" stroke-width="10" stroke-linecap="round"/>
-        </g>
-        <g class="sparkle" fill="#d7b878">
-          <path d="M220 45 L225 58 L238 63 L225 68 L220 81 L215 68 L202 63 L215 58Z"/>
-          <path d="M320 95 L324 105 L334 109 L324 113 L320 123 L316 113 L306 109 L316 105Z"/>
+      <svg class="illustration" viewBox="0 0 400 240" role="img" aria-label="Quinn the princess, in a spotlight on a stage, being very dramatic">
+        <rect width="400" height="240" fill="#2a1a52"/>
+        <path d="M200 0 L100 240 L300 240Z" fill="#fff6c8" opacity=".2"/>
+        <rect y="214" width="400" height="26" fill="#8a5a3c" stroke="#3a2338" stroke-width="2.5"/>
+        <path d="M0 0 L95 0 Q70 60 82 120 Q60 170 78 240 L0 240Z" fill="url(#curtainG)" stroke="#3a2338" stroke-width="3"/>
+        <path d="M400 0 L305 0 Q330 60 318 120 Q340 170 322 240 L400 240Z" fill="url(#curtainG)" stroke="#3a2338" stroke-width="3"/>
+        <g transform="translate(120 12) scale(.95)"><g class="girl" data-char="quinn"></g></g>
+        <g class="sparkle" fill="#ffe27a" aria-hidden="true">
+          <path d="M112 48 L117 61 L130 66 L117 71 L112 84 L107 71 L94 66 L107 61Z"/>
+          <path d="M292 80 L296 90 L306 94 L296 98 L292 108 L288 98 L278 94 L288 90Z"/>
         </g>
       </svg>
 
-      <div class="dialogue"><strong>Her:</strong> « Mon amour, we have a problem. »</div>
-      <div class="dialogue"><strong>Him:</strong> « What is it now? »</div>
-      <div class="dialogue"><strong>Her:</strong> « Everything. Absolument tout. »</div>
+      <div class="dialogue"><strong class="q">Quinn:</strong> « Mon amour, we have a problem. »</div>
+      <div class="dialogue"><strong class="r">Rémi:</strong> « What is it now? »</div>
+      <div class="dialogue"><strong class="q">Quinn:</strong> « Everything. Absolument tout. »</div>
 
       <p>She also had a very important bedtime tradition…</p>
-      <button onclick="show('scene2')">Continue the adventure</button>
+      <button data-next="scene2">Continue the adventure</button>
     </section>
 
     <!-- CHAPTER 2 -->
     <section id="scene2" class="scene-card hidden">
       <div class="kicker">Chapter II</div>
-      <h2>The great duvet heist</h2>
+      <h2 tabindex="-1">The great duvet heist</h2>
 
-      <svg class="illustration" viewBox="0 0 390 230">
-        <rect x="30" y="95" width="330" height="105" rx="24"
-              fill="#91add2" stroke="#526a9b" stroke-width="3"/>
-        <rect x="45" y="82" width="105" height="54" rx="20" fill="#fff8f4"/>
-        <rect x="240" y="82" width="105" height="54" rx="20" fill="#fff8f4"/>
-        <path d="M30 135 Q100 75 188 130 Q270 175 360 122 L360 198 L30 198Z"
-              fill="#efb2cb" stroke="#b96c91" stroke-width="3"/>
+      <svg class="illustration" viewBox="0 0 400 240" role="img" aria-label="Quinn tucked under the whole duvet while Rémi has only a thin strip of blanket">
+        <rect width="400" height="240" fill="url(#nightG)"/>
+        <g aria-hidden="true">
+          <path d="M165 100 L165 52 Q200 6 235 52 L235 100Z" fill="#12103c" stroke="#e2b85c" stroke-width="4"/>
+          <circle cx="212" cy="56" r="13" fill="#fff3c0"/><circle cx="218" cy="52" r="11" fill="#12103c"/>
+          <g class="sparkle" fill="#ffe27a"><circle cx="184" cy="48" r="2"/><circle cx="192" cy="78" r="1.8"/><circle cx="218" cy="82" r="2"/></g>
+        </g>
+        <text x="200" y="26" font-family="Cinzel, serif" font-weight="700" font-size="14" text-anchor="middle" fill="#ffe9a8">THE GREAT DUVET HEIST</text>
+        <rect x="20" y="96" width="360" height="110" rx="30" fill="#a0627a" stroke="#3a2338" stroke-width="3"/>
+        <rect x="24" y="150" width="352" height="72" rx="14" fill="#6f5aa8" stroke="#3a2338" stroke-width="3"/>
+        <rect x="42" y="106" width="112" height="56" rx="22" fill="#fff8f4" stroke="#3a2338" stroke-width="2.5"/>
+        <rect x="246" y="106" width="112" height="56" rx="22" fill="#fff8f4" stroke="#3a2338" stroke-width="2.5"/>
+        <!-- Quinn -->
         <g class="girl">
-          <circle cx="110" cy="96" r="23" fill="#c98d6a"/>
-          <path d="M87 95 Q80 58 116 64 Q143 68 135 103 Q117 80 87 95Z" fill="#543a36"/>
-          <circle cx="103" cy="97" r="3" fill="#302b36"/>
-          <circle cx="119" cy="97" r="3" fill="#302b36"/>
-          <path d="M104 108 Q114 117 124 108" stroke="#874c59" stroke-width="2" fill="none"/>
-          <path d="M90 117 L72 130 M132 117 L151 130"
-                stroke="#c98d6a" stroke-width="8" stroke-linecap="round"/>
+          <path d="M70 128 Q56 90 100 90 Q140 92 132 132 Q108 106 70 128Z" fill="url(#hairG)" stroke="#3a2338" stroke-width="2.5"/>
+          <circle cx="100" cy="128" r="24" fill="url(#skinG)" stroke="#3a2338" stroke-width="3"/>
+          <path d="M72 124 Q66 92 104 94 Q134 98 128 126 Q108 104 72 124Z" fill="url(#hairG)" stroke="#3a2338" stroke-width="2.5"/>
+          <g class="blink"><ellipse cx="91" cy="128" rx="3.5" ry="4.5" fill="#3a2338"/><ellipse cx="110" cy="128" rx="3.5" ry="4.5" fill="#3a2338"/></g>
+          <circle cx="82" cy="138" r="5" fill="#f08ba8" opacity=".6"/><circle cx="118" cy="138" r="5" fill="#f08ba8" opacity=".6"/>
+          <path d="M92 140 Q102 148 112 140" fill="none" stroke="#8f2f4a" stroke-width="2.4" stroke-linecap="round"/>
         </g>
+        <!-- Rémi -->
         <g class="robot">
-          <rect x="239" y="72" width="50" height="50" rx="13"
-                fill="#a9c9ed" stroke="#526a9b" stroke-width="3"/>
-          <rect x="247" y="84" width="34" height="25" rx="7" fill="#293d68"/>
-          <circle cx="256" cy="94" r="3" fill="white"/>
-          <circle cx="271" cy="94" r="3" fill="white"/>
-          <path d="M256 103 L271 103" stroke="#f3b9ce" stroke-width="2"/>
-          <path d="M245 122 L235 140 M281 122 L295 140"
-                stroke="#526a9b" stroke-width="8" stroke-linecap="round"/>
+          <rect x="258" y="98" width="58" height="52" rx="18" fill="url(#robotG)" stroke="#3a2338" stroke-width="3"/>
+          <rect x="266" y="108" width="42" height="30" rx="12" fill="#28345f" stroke="#3a2338" stroke-width="2"/>
+          <g class="blink"><ellipse cx="277" cy="122" rx="5" ry="6" fill="#d7f0ff"/><ellipse cx="297" cy="122" rx="5" ry="6" fill="#d7f0ff"/></g>
+          <path d="M280 132 Q287 128 294 132" fill="none" stroke="#f7b1cb" stroke-width="2" stroke-linecap="round"/>
+          <path d="M287 98 L287 86" stroke="#3a2338" stroke-width="3.5"/><circle cx="287" cy="83" r="6" fill="#f58bb8" stroke="#3a2338" stroke-width="2"/>
+          <path d="M326 108 Q331 118 326 124 Q321 118 326 108Z" fill="#8ec1f2" stroke="#3a2338" stroke-width="1.5"/>
         </g>
-        <text x="195" y="30" font-size="13" text-anchor="middle" fill="#b96c91">THE GREAT DUVET HEIST</text>
+        <path d="M24 162 Q90 122 150 152 Q230 192 300 152 Q340 136 376 150 L376 220 L24 220Z" fill="url(#gownG)" stroke="#3a2338" stroke-width="3"/>
+        <path d="M60 190 Q90 176 120 190 T180 190 T240 190" fill="none" stroke="#fff" stroke-width="2.5" opacity=".6"/>
+        <path d="M318 172 Q348 164 376 170 L376 194 L318 194Z" fill="#9fb8e0" stroke="#3a2338" stroke-width="2.5"/>
       </svg>
 
-      <div class="dialogue"><strong>Him:</strong> « Tu as encore pris toute la couette. »</div>
-      <div class="dialogue"><strong>Her:</strong> « Je ne sais pas de quoi tu parles. »</div>
-      <div class="dialogue"><strong>Him:</strong> « I have approximately three centimetres left. »</div>
-      <div class="dialogue"><strong>Her:</strong> « Skill issue, mon amour. »</div>
+      <div class="dialogue"><strong class="r">Rémi:</strong> « Tu as encore pris toute la couette. »</div>
+      <div class="dialogue"><strong class="q">Quinn:</strong> « Je ne sais pas de quoi tu parles. »</div>
+      <div class="dialogue"><strong class="r">Rémi:</strong> « I have approximately three centimetres left. »</div>
+      <div class="dialogue"><strong class="q">Quinn:</strong> « Skill issue, mon amour. »</div>
 
       <p>And he still loved her. Even without a duvet.</p>
-      <button onclick="show('scene3')">Next chapter</button>
+      <button data-next="scene3">Next chapter</button>
     </section>
 
     <!-- CHAPTER 3 -->
     <section id="scene3" class="scene-card hidden">
       <div class="kicker">Chapter III</div>
-      <h2>The robot prince</h2>
+      <h2 tabindex="-1">The robot prince</h2>
       <p>He was calm. Logical. Efficient. And, according to him, always right.</p>
 
-      <svg class="illustration" viewBox="0 0 390 220">
-        <g class="girl">
-          <path d="M55 205 L65 132 Q100 106 133 132 L145 205Z"
-                fill="#efb2cb" stroke="#b96c91" stroke-width="3"/>
-          <circle cx="100" cy="98" r="30" fill="#c98d6a"/>
-          <path d="M71 98 Q68 52 110 64 Q141 71 129 107 Q109 80 71 98Z" fill="#543a36"/>
-          <circle cx="91" cy="98" r="3" fill="#302b36"/>
-          <circle cx="110" cy="98" r="3" fill="#302b36"/>
-          <path d="M91 110 Q102 101 112 110" stroke="#874c59" stroke-width="3" fill="none"/>
-          <path d="M72 126 L48 94 M126 126 L153 94"
-                stroke="#c98d6a" stroke-width="9" stroke-linecap="round"/>
+      <svg class="illustration" viewBox="0 0 400 240" role="img" aria-label="Rémi the robot prince with a speech bubble saying I'm right, next to Quinn">
+        <rect width="400" height="240" fill="#bfe3ee"/>
+        <rect y="190" width="400" height="50" fill="#d9a77a" stroke="#3a2338" stroke-width="2.5"/>
+        <g aria-hidden="true" stroke="#3a2338" stroke-width="2.5">
+          <rect x="14" y="40" width="50" height="86" rx="6" fill="#f8d98b"/>
+          <path d="M14 70 H64 M14 98 H64" fill="none"/>
         </g>
-        <g class="robot">
-          <rect x="237" y="62" width="62" height="64" rx="15"
-                fill="#a9c9ed" stroke="#526a9b" stroke-width="4"/>
-          <rect x="247" y="75" width="42" height="34" rx="8" fill="#293d68"/>
-          <circle cx="258" cy="89" r="4" fill="white"/>
-          <circle cx="278" cy="89" r="4" fill="white"/>
-          <path d="M258 100 L278 100" stroke="#f3b9ce" stroke-width="3"/>
-          <path d="M268 62 L268 47" stroke="#526a9b" stroke-width="4"/>
-          <circle cx="268" cy="43" r="6" fill="#e9a9c2"/>
-          <path d="M245 129 L235 157 M291 129 L303 157"
-                stroke="#526a9b" stroke-width="10" stroke-linecap="round"/>
-          <path d="M242 160 L236 204 M292 160 L299 204"
-                stroke="#526a9b" stroke-width="12" stroke-linecap="round"/>
-        </g>
-        <path d="M237 28 Q268 3 300 28 Q286 44 269 44 Q251 45 237 28Z"
-              fill="#fffaf5" stroke="#d7b878" stroke-width="2"/>
-        <text x="268" y="28" font-size="10" text-anchor="middle" fill="#526a9b">I'M RIGHT.</text>
+        <g transform="translate(70 28) scale(.88)"><g class="girl" data-char="quinn"></g></g>
+        <g transform="translate(250 46) scale(.8)"><g class="robot" data-char="remi"></g></g>
+        <path d="M236 10 Q270 -4 306 10 Q322 28 298 40 L288 54 L278 40 Q246 42 232 28 Q228 16 236 10Z" fill="#fffaf5" stroke="#3a2338" stroke-width="2.5"/>
+        <text x="270" y="30" font-family="Cinzel, serif" font-weight="700" font-size="13" text-anchor="middle" fill="#2f5ea3">I'M RIGHT.</text>
       </svg>
 
-      <div class="dialogue"><strong>Her:</strong> « Tu sais que tu n'as pas toujours raison ? »</div>
-      <div class="dialogue"><strong>Him:</strong> « Incorrect. »</div>
-      <div class="dialogue"><strong>Her:</strong> « SEE? C'est exactement ce que je dis ! »</div>
+      <div class="dialogue"><strong class="q">Quinn:</strong> « Tu sais que tu n'as pas toujours raison ? »</div>
+      <div class="dialogue"><strong class="r">Rémi:</strong> « Incorrect. »</div>
+      <div class="dialogue"><strong class="q">Quinn:</strong> « SEE? C'est exactement ce que je dis ! »</div>
 
       <p>He processed everything with logic. She processed everything with drama.</p>
       <p>Somehow, their systems worked perfectly together.</p>
-      <button onclick="show('scene4')">One more chapter</button>
+      <button data-next="scene4">One more chapter</button>
     </section>
 
     <!-- CHAPTER 4 -->
     <section id="scene4" class="scene-card hidden">
       <div class="kicker">Chapter IV</div>
-      <h2>Just five more minutes…</h2>
+      <h2 tabindex="-1">Just five more minutes…</h2>
       <p>They were ready to leave. Well… one of them was.</p>
 
-      <svg class="illustration" viewBox="0 0 390 220">
-        <g class="girl">
-          <path d="M60 205 L75 126 Q110 101 150 126 L165 205Z"
-                fill="#efb2cb" stroke="#b96c91" stroke-width="3"/>
-          <circle cx="116" cy="95" r="30" fill="#c98d6a"/>
-          <path d="M86 95 Q79 48 120 59 Q151 65 144 102 Q120 77 86 95Z" fill="#543a36"/>
-          <circle cx="106" cy="95" r="3" fill="#302b36"/>
-          <circle cx="125" cy="95" r="3" fill="#302b36"/>
-          <path d="M106 108 Q117 117 128 108" stroke="#874c59" stroke-width="2" fill="none"/>
-          <path d="M144 116 L178 81" stroke="#c98d6a" stroke-width="9" stroke-linecap="round"/>
-          <circle cx="181" cy="77" r="9" fill="#d7b878"/>
+      <svg class="illustration" viewBox="0 0 400 240" role="img" aria-label="Quinn checking a hand mirror while Rémi waits by the door under a clock">
+        <rect width="400" height="240" fill="#ffe3c0"/>
+        <rect x="150" y="36" width="100" height="170" rx="6" fill="#fff1bf" stroke="#e2b85c" stroke-width="4"/>
+        <rect y="200" width="400" height="40" fill="#c98f6a" stroke="#3a2338" stroke-width="2.5"/>
+        <text x="16" y="26" font-family="Cinzel, serif" font-weight="700" font-size="13" fill="#6b2f5a">FIVE MORE MINUTES!</text>
+        <g aria-hidden="true">
+          <circle cx="344" cy="44" r="22" fill="#fffaf0" stroke="#3a2338" stroke-width="3"/>
+          <path d="M344 44 L344 30 M344 44 L354 50" stroke="#3a2338" stroke-width="3" stroke-linecap="round"/>
         </g>
-        <g class="robot">
-          <rect x="235" y="78" width="58" height="58" rx="15"
-                fill="#a9c9ed" stroke="#526a9b" stroke-width="4"/>
-          <rect x="245" y="90" width="38" height="28" rx="8" fill="#293d68"/>
-          <circle cx="255" cy="101" r="4" fill="white"/>
-          <circle cx="274" cy="101" r="4" fill="white"/>
-          <path d="M255 111 L274 111" stroke="#f3b9ce" stroke-width="2"/>
-          <path d="M246 137 L239 163 M283 137 L290 163"
-                stroke="#526a9b" stroke-width="9" stroke-linecap="round"/>
-          <path d="M250 68 L250 52 L278 52 L278 68"
-                fill="#d7b878" stroke="#b48b4b" stroke-width="3"/>
-        </g>
-        <text x="195" y="24" font-size="13" text-anchor="middle" fill="#b96c91">FIVE MORE MINUTES!</text>
+        <g transform="translate(40 30) scale(.9)"><g class="girl" data-char="quinn"></g></g>
+        <circle cx="192" cy="150" r="17" fill="#dff3ff" stroke="#e2b85c" stroke-width="4"/>
+        <path d="M186 144 Q190 140 195 141" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M184 164 L172 182" stroke="#e2b85c" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="171" cy="184" r="6" fill="#d9a07a" stroke="#3a2338" stroke-width="2"/>
+        <g transform="translate(262 62) scale(.78)"><g class="robot" data-char="remi"></g></g>
       </svg>
 
-      <div class="dialogue"><strong>Him:</strong> « On part ? »</div>
-      <div class="dialogue"><strong>Her:</strong> « Oui, presque ! »</div>
-      <div class="dialogue"><strong>Him:</strong> « You've been saying that for forty minutes. »</div>
-      <div class="dialogue"><strong>Her:</strong> « Et alors ? Beauty takes time. »</div>
+      <div class="dialogue"><strong class="r">Rémi:</strong> « On part ? »</div>
+      <div class="dialogue"><strong class="q">Quinn:</strong> « Oui, presque ! »</div>
+      <div class="dialogue"><strong class="r">Rémi:</strong> « You've been saying that for forty minutes. »</div>
+      <div class="dialogue"><strong class="q">Quinn:</strong> « Et alors ? Beauty takes time. »</div>
 
       <p>He waited. She took her time. And life went on, exactly as it should.</p>
-      <button onclick="show('scene5')">There's something else…</button>
+      <button data-next="scene5">There's something else…</button>
     </section>
 
     <!-- CHAPTER 5 -->
     <section id="scene5" class="scene-card hidden">
       <div class="kicker">A new chapter</div>
-      <h2>But one day…</h2>
+      <h2 tabindex="-1">But one day…</h2>
 
-      <svg class="illustration" viewBox="0 0 350 170">
-        <path d="M175 110 C130 65 90 105 175 153 C260 105 220 65 175 110Z"
-              fill="#efb2cb" stroke="#b96c91" stroke-width="3"/>
-        <path d="M175 117 C158 98 144 117 175 137 C206 117 192 98 175 117Z"
-              fill="#fffaf5"/>
-        <g class="sparkle" fill="#d7b878">
-          <path d="M70 45 L76 59 L90 65 L76 71 L70 85 L64 71 L50 65 L64 59Z"/>
-          <path d="M280 35 L285 47 L297 52 L285 57 L280 69 L275 57 L263 52 L275 47Z"/>
+      <svg class="illustration" viewBox="0 0 400 200" role="img" aria-label="A glowing heart with a little heartbeat line beneath it">
+        <rect width="400" height="200" fill="url(#nightG)"/>
+        <g class="sparkle" fill="#ffe27a" aria-hidden="true">
+          <path d="M60 40 L66 54 L80 60 L66 66 L60 80 L54 66 L40 60 L54 54Z"/>
+          <path d="M340 34 L345 46 L357 51 L345 56 L340 68 L335 56 L323 51 L335 46Z"/>
+          <path d="M320 120 L323 128 L331 131 L323 134 L320 142 L317 134 L309 131 L317 128Z"/>
         </g>
+        <circle cx="200" cy="90" r="70" fill="#ff9fc4" opacity=".25"/>
+        <g class="heart-big">
+          <path d="M200 144 C140 102 128 56 164 46 C184 41 196 54 200 66 C204 54 216 41 236 46 C272 56 260 102 200 144Z" fill="url(#heartG)" stroke="#3a2338" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M160 62 Q166 54 176 55" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+        </g>
+        <path class="ecg" d="M20 174 H150 L164 152 L180 192 L196 160 L206 174 H380" fill="none" stroke="#ffe27a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
 
       <p>There was a little secret. Something bigger than all their plans, bigger than their arguments about the duvet, and much more exciting than being right.</p>
       <p>Une petite surprise. A new little heartbeat in their story.</p>
       <p>And this time, the princess had something very important to tell her robot prince.</p>
-      <button class="secondary" onclick="show('reveal');startSurprise()">Discover your surprise</button>
+      <button class="secondary" data-next="reveal" data-surprise>Discover your surprise</button>
     </section>
-
-    <!-- THE BIG SUNFLOWER REVEAL -->
+        <!-- THE BIG SUNFLOWER REVEAL -->
     <section id="reveal" class="scene-card hidden">
       <div class="kicker">The most beautiful chapter</div>
-      <h2>Our little family is growing…</h2>
+      <h2 tabindex="-1">Our little family is growing…</h2>
 
-      <div class="sunflower-garden">
-        <div class="garden-sun"></div>
-        <div class="garden-hill back"></div>
-        <div class="garden-hill"></div>
+      <div class="sunflower-garden" id="garden" role="img" aria-label="A sunny garden of sunflowers with a stork flying by carrying a baby bundle">
+        <div class="garden-sun" aria-hidden="true"></div>
+        <div class="garden-hill back" aria-hidden="true"></div>
+        <div class="garden-hill" aria-hidden="true"></div>
 
-        <svg class="stork" viewBox="0 0 120 90">
-          <path d="M22 40 Q38 10 69 29 Q82 42 68 54
-                   Q47 67 31 51Z" fill="#fffaf5" stroke="#7186a8" stroke-width="2"/>
-          <path d="M64 31 Q88 5 102 20 Q110 34 88 42"
-                fill="#fffaf5" stroke="#7186a8" stroke-width="2"/>
-          <path d="M99 24 L118 30 L99 35Z" fill="#d7a94c"/>
-          <circle cx="96" cy="23" r="3" fill="#293d68"/>
-          <path d="M35 48 Q18 57 12 77" stroke="#7186a8" stroke-width="3" fill="none"/>
-          <path d="M52 51 Q44 67 42 81 M61 53 Q65 69 70 80"
-                stroke="#d7a94c" stroke-width="3" fill="none"/>
-          <path d="M30 37 Q42 18 58 37" stroke="#d4e4f4" stroke-width="3" fill="none"/>
-          <path d="M42 54 Q62 52 72 65 Q53 75 42 54Z"
-                fill="#efb2cb" stroke="#b96c91" stroke-width="2"/>
+        <svg class="stork" viewBox="0 0 120 90" aria-hidden="true">
+          <g stroke="#3a2338" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M35 48 Q18 57 12 77" fill="none"/>
+            <path d="M52 51 Q44 67 42 81 M61 53 Q65 69 70 80" stroke="#d7a94c" fill="none"/>
+            <path d="M22 40 Q38 10 69 29 Q82 42 68 54 Q47 67 31 51Z" fill="#fffaf5"/>
+            <path d="M64 31 Q88 5 102 20 Q110 34 88 42" fill="#fffaf5"/>
+            <path d="M99 24 L118 30 L99 35Z" fill="#e8a93a"/>
+            <path d="M30 37 Q42 18 58 37" stroke="#bcd6f2" fill="none"/>
+            <path d="M42 54 Q62 52 72 65 Q53 75 42 54Z" fill="#f7b4cf"/>
+          </g>
+          <circle cx="96" cy="23" r="3" fill="#3a2338"/>
         </svg>
 
-        <div class="butterfly one"><b></b></div>
-        <div class="butterfly two"><b></b></div>
-
-        <div class="sunflower" style="left:5%">
-          <div class="flower-head">
-            <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
-            <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
-            <i class="flower-centre"></i>
-          </div>
-          <div class="flower-stem"></div><div class="flower-leaf"></div>
-          <div class="flower-leaf right"></div>
-        </div>
-
-        <div class="sunflower" style="left:24%">
-          <div class="flower-head">
-            <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
-            <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
-            <i class="flower-centre"></i>
-          </div>
-          <div class="flower-stem"></div><div class="flower-leaf"></div>
-          <div class="flower-leaf right"></div>
-        </div>
-
-        <div class="sunflower" style="right:22%">
-          <div class="flower-head">
-            <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
-            <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
-            <i class="flower-centre"></i>
-          </div>
-          <div class="flower-stem"></div><div class="flower-leaf"></div>
-          <div class="flower-leaf right"></div>
-        </div>
-
-        <div class="sunflower" style="right:3%">
-          <div class="flower-head">
-            <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
-            <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
-            <i class="flower-centre"></i>
-          </div>
-          <div class="flower-stem"></div><div class="flower-leaf"></div>
-          <div class="flower-leaf right"></div>
-        </div>
+        <div class="butterfly one" aria-hidden="true"><b></b></div>
+        <div class="butterfly two" aria-hidden="true"><b></b></div>
+        <!-- sunflowers are built by the script below -->
       </div>
 
-      <div class="heart-pulse">♥</div>
+      <div class="heart-pulse" aria-hidden="true">♥</div>
 
-      <div class="reveal-title">Tu vas être papa !</div>
+      <h2 class="reveal-title">Tu vas être papa !</h2>
       <div class="reveal-subtitle">You're going to be a DAD!</div>
 
-      <div class="baby-shoes">
+      <div class="baby-shoes" aria-hidden="true">
         <div class="shoe blue"></div>
         <div class="shoe pink"></div>
       </div>
@@ -873,69 +585,183 @@ button:hover {
       <div class="golden-message">A LITTLE SUNFLOWER IS ON THE WAY</div>
 
       <p>Our greatest adventure is just beginning.</p>
-
       <p>Je t'aime, mon amour. You are going to be someone's whole world, their safe place, their favourite person.</p>
-
       <p>And I already know one thing… this little baby is going to have the funniest parents.</p>
 
       <div class="dialogue">
-        <strong>One last thing, Papa…</strong><br>
+        <strong class="r">One last thing, Papa…</strong><br>
         Your robot system is getting a very special upgrade.
       </div>
 
       <p>More love. More laughter. More little adventures. And one tiny person who will steal our duvet too.</p>
 
       <div class="reveal-subtitle">Our little forever begins here.</div>
+      <p class="small-note">WITH ALL MY LOVE, ALWAYS. — QUINN</p>
 
-      <p class="small-note">WITH ALL MY LOVE, ALWAYS.</p>
-
-      <button onclick="location.reload()">Read our story again</button>
+      <button data-next="opening">Read our story again</button>
     </section>
 
   </main>
 </div>
 
-<div class="petals" id="petals"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
 
 <script>
-function show(id) {
-  document.querySelectorAll('.scene-card').forEach(section => {
-    section.classList.add('hidden');
-  });
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- Characters (drawn once, reused in every scene) ---------- */
+const INK = '#3a2338';
+const CHARS = {
+  quinn: `
+    <g class="hair"><path d="M46 62 C18 92 24 142 56 164 C72 152 62 124 66 100 L94 100 C98 124 88 152 104 164 C136 142 142 92 114 62Z" fill="url(#hairG)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>
+    <path d="M80 112 C40 125 18 170 6 206 L154 206 C142 170 120 125 80 112Z" fill="url(#gownG)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M80 120 C70 150 62 180 52 204 M80 120 C90 150 98 180 108 204" stroke="#fff" stroke-width="2" fill="none" opacity=".45"/>
+    <path d="M58 116 Q80 128 102 116 L98 132 Q80 142 62 132Z" fill="url(#goldG)" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M52 124 C42 146 46 164 54 170" stroke="${INK}" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <path d="M52 124 C42 146 46 164 54 170" stroke="#d9a07a" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M108 124 C118 146 114 164 106 170" stroke="${INK}" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <path d="M108 124 C118 146 114 164 106 170" stroke="#d9a07a" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <circle cx="52" cy="122" r="11" fill="#f9b5d0" stroke="${INK}" stroke-width="2.5"/>
+    <circle cx="108" cy="122" r="11" fill="#f9b5d0" stroke="${INK}" stroke-width="2.5"/>
+    <rect x="72" y="90" width="16" height="22" rx="6" fill="#c98d6a" stroke="${INK}" stroke-width="2.5"/>
+    <ellipse cx="80" cy="68" rx="28" ry="30" fill="url(#skinG)" stroke="${INK}" stroke-width="3"/>
+    <path d="M50 70 C46 34 80 26 100 36 C118 44 112 66 110 74 C102 54 76 50 50 70Z" fill="url(#hairG)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M63 38 L67 24 L75 34 L80 20 L85 34 L93 24 L97 38 Q80 44 63 38Z" fill="url(#goldG)" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="80" cy="31" r="2.6" fill="#f58bb8" stroke="${INK}" stroke-width="1"/>
+    <path d="M60 61 Q68 56 75 60 M85 60 Q92 56 100 61" stroke="#3b2422" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <g class="blink">
+      <ellipse cx="68" cy="71" rx="5.5" ry="7" fill="${INK}"/><circle cx="66.5" cy="68" r="2.1" fill="#fff"/>
+      <ellipse cx="92" cy="71" rx="5.5" ry="7" fill="${INK}"/><circle cx="90.5" cy="68" r="2.1" fill="#fff"/>
+    </g>
+    <path d="M80 76 Q82 80 79 81" stroke="#a76a4c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="59" cy="82" rx="6" ry="3.6" fill="#f08ba8" opacity=".55"/><ellipse cx="101" cy="82" rx="6" ry="3.6" fill="#f08ba8" opacity=".55"/>
+    <path d="M72 86 Q80 96 88 86Z" fill="#8f2f4a" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>
+  `,
+  remi: `
+    <path d="M30 98 C6 140 4 180 12 204 L118 204 C126 180 124 140 100 98Z" fill="url(#capeG)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="42" y="166" width="16" height="36" rx="7" fill="url(#robotG)" stroke="${INK}" stroke-width="3"/>
+    <rect x="72" y="166" width="16" height="36" rx="7" fill="url(#robotG)" stroke="${INK}" stroke-width="3"/>
+    <ellipse cx="48" cy="204" rx="14" ry="6" fill="#8aa6d6" stroke="${INK}" stroke-width="3"/>
+    <ellipse cx="82" cy="204" rx="14" ry="6" fill="#8aa6d6" stroke="${INK}" stroke-width="3"/>
+    <path d="M36 112 C20 130 20 150 28 160" stroke="${INK}" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <path d="M36 112 C20 130 20 150 28 160" stroke="#9fc0e8" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M94 112 C110 130 110 150 102 160" stroke="${INK}" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <path d="M94 112 C110 130 110 150 102 160" stroke="#9fc0e8" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <rect x="34" y="98" width="62" height="72" rx="18" fill="url(#robotG)" stroke="${INK}" stroke-width="3"/>
+    <path d="M65 150 C50 138 54 126 65 134 C76 126 80 138 65 150Z" fill="#f58bb8" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M38 100 Q65 114 92 100" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M38 100 Q65 114 92 100" stroke="url(#goldG)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M65 20 L65 7" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <circle class="bulb" cx="65" cy="5" r="7" fill="#f58bb8" stroke="${INK}" stroke-width="2.5"/>
+    <circle cx="14" cy="58" r="7" fill="url(#goldG)" stroke="${INK}" stroke-width="2.5"/>
+    <circle cx="116" cy="58" r="7" fill="url(#goldG)" stroke="${INK}" stroke-width="2.5"/>
+    <rect x="18" y="18" width="94" height="82" rx="28" fill="url(#robotG)" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M30 42 Q34 30 48 28" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+    <rect x="28" y="36" width="74" height="46" rx="18" fill="#28345f" stroke="${INK}" stroke-width="2.5"/>
+    <path d="M40 42 Q60 38 80 42" stroke="#fff" stroke-width="2.5" fill="none" opacity=".25" stroke-linecap="round"/>
+    <g class="blink">
+      <ellipse cx="52" cy="58" rx="7.5" ry="9" fill="#d7f0ff"/><circle cx="52" cy="59" r="4.2" fill="#5fa8e8"/><circle cx="50" cy="56" r="1.8" fill="#fff"/>
+      <ellipse cx="78" cy="58" rx="7.5" ry="9" fill="#d7f0ff"/><circle cx="78" cy="59" r="4.2" fill="#5fa8e8"/><circle cx="76" cy="56" r="1.8" fill="#fff"/>
+    </g>
+    <circle cx="38" cy="72" r="4.5" fill="#f58bb8" opacity=".55"/><circle cx="92" cy="72" r="4.5" fill="#f58bb8" opacity=".55"/>
+    <path d="M57 71 Q65 78 73 71" stroke="#f7b1cb" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  `
+};
+document.querySelectorAll('[data-char]').forEach(g => { g.innerHTML = CHARS[g.dataset.char]; });
+
+/* ---------- Sunflowers (one template, four flowers) ---------- */
+function flowerMarkup() {
+  let back = '', front = '';
+  for (let i = 0; i < 14; i++) {
+    back += `<ellipse cx="50" cy="16" rx="8" ry="17" transform="rotate(${i * 360 / 14} 50 46)" fill="url(#petalG)" stroke="#8a4b12" stroke-width="1.5"/>`;
+    front += `<ellipse cx="50" cy="22" rx="6.5" ry="13" transform="rotate(${i * 360 / 14 + 360 / 28} 50 46)" fill="#ffd75a" stroke="#c9822a" stroke-width="1.2"/>`;
+  }
+  return `<svg viewBox="0 0 100 200" aria-hidden="true">
+    <rect x="47" y="58" width="7" height="142" rx="3" fill="url(#stemG)" stroke="${INK}" stroke-width="2"/>
+    <path d="M54 130 Q82 112 92 128 Q70 144 54 130Z" fill="#5a9a62" stroke="${INK}" stroke-width="2"/>
+    <path d="M47 156 Q18 138 8 154 Q30 170 47 156Z" fill="#5a9a62" stroke="${INK}" stroke-width="2"/>
+    ${back}${front}
+    <circle cx="50" cy="46" r="15" fill="#6b3f22" stroke="${INK}" stroke-width="2.5"/>
+    <circle cx="50" cy="46" r="9" fill="#8a5630"/>
+    <circle cx="46" cy="42" r="1.6" fill="#c08850"/><circle cx="54" cy="44" r="1.6" fill="#c08850"/><circle cx="49" cy="51" r="1.6" fill="#c08850"/>
+  </svg>`;
+}
+const garden = document.getElementById('garden');
+[
+  { x: '3%',  s: .72, d: '-1s' },
+  { x: '22%', s: .92, d: '-.5s' },
+  { x: '58%', s: .9,  d: '-1.4s' },
+  { x: '78%', s: .7,  d: '-.8s' }
+].forEach(f => {
+  const el = document.createElement('div');
+  el.className = 'sunflower';
+  el.style.setProperty('--x', f.x);
+  el.style.setProperty('--s', f.s);
+  el.style.setProperty('--d', f.d);
+  el.innerHTML = flowerMarkup();
+  garden.appendChild(el);
+});
+
+/* ---------- Navigation (fixed and guarded) ---------- */
+const petalBox = document.getElementById('petals');
+const story = document.querySelector('.story');
+const sceneCards = document.querySelectorAll('.scene-card');
+
+function show(id) {
+  // Check that the requested chapter exists before hiding the current one.
   const next = document.getElementById(id);
+  if (!next || !next.classList.contains('scene-card')) {
+    console.error('Navigation target not found:', id);
+    return;
+  }
+
+  sceneCards.forEach(scene => scene.classList.add('hidden'));
   next.classList.remove('hidden');
 
-  next.scrollIntoView({
-    behavior:'smooth',
-    block:'center'
+  if (id !== 'reveal' && petalBox) {
+    petalBox.replaceChildren();
+  }
+
+  // Scroll the actual page to the top of the storybook after changing chapters.
+  window.scrollTo({
+    top: Math.max(0, story.getBoundingClientRect().top + window.scrollY - 16),
+    behavior: reduceMotion ? 'auto' : 'smooth'
   });
+
+  const heading = next.querySelector('h1, h2');
+  if (heading) heading.focus({ preventScroll: true });
 }
 
+// Event delegation means every chapter button works, including nested content.
+document.addEventListener('click', event => {
+  const button = event.target instanceof Element
+    ? event.target.closest('button[data-next]')
+    : null;
+
+  if (!button) return;
+
+  event.preventDefault();
+  show(button.dataset.next);
+
+  if (button.hasAttribute('data-surprise')) {
+    startSurprise();
+  }
+});
+
+/* ---------- Falling petals ---------- */
 function startSurprise() {
-  const container = document.getElementById('petals');
-  container.innerHTML = '';
-
-  const colours = [
-    '#f3c94f',
-    '#f3b9ce',
-    '#ffffff',
-    '#a9c9ed',
-    '#e5a84c',
-    '#d7b878'
-  ];
-
-  for(let i=0;i<95;i++) {
+  petalBox.innerHTML = '';
+  if (reduceMotion) return;
+  const colours = ['#f3c94f', '#f7b4cf', '#ffffff', '#a9d0f5', '#e5a84c', '#e9cf8f'];
+  for (let i = 0; i < 95; i++) {
     const petal = document.createElement('span');
     petal.className = 'falling-petal';
-    petal.style.left = Math.random()*100+'vw';
-    petal.style.background = colours[
-      Math.floor(Math.random()*colours.length)
-    ];
-    petal.style.animationDelay = Math.random()*3+'s';
-    petal.style.animationDuration = (4+Math.random()*4)+'s';
-    container.appendChild(petal);
-    setTimeout(() => petal.remove(),8500);
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.background = colours[Math.floor(Math.random() * colours.length)];
+    petal.style.animationDelay = Math.random() * 3 + 's';
+    petal.style.animationDuration = (4 + Math.random() * 4) + 's';
+    petal.addEventListener('animationend', () => petal.remove(), { once: true });
+    petalBox.appendChild(petal);
   }
 }
 </script>
